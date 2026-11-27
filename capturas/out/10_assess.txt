@@ -1,0 +1,23 @@
+$ python scripts/assess_semma.py
+Registros originales : 1,000,000
+Registros validos    : 990,247  (descartados 9,753 = 0.98%)
+Grupos MapReduce     : 30  | grupos referencia: 30
+Validos MapReduce    : 990,247
+Conteos identicos    : True
+Diferencia max monto : 0.0000 (redondeo)
+
+Ventas totales por region (S/):
+  Lima           999,298,812.75   40.1%
+  Arequipa       373,324,166.91   15.0%
+  Piura          300,035,619.91   12.0%
+  Trujillo       298,353,148.06   12.0%
+  Chiclayo       276,133,517.00   11.1%
+  Cusco          247,569,188.76    9.9%
+
+Top 5 combinaciones region-categoria:
+  region   categoria  num_ventas  monto_total  ticket_promedio
+    Lima Electronica       79396 563236968.47          7094.02
+Arequipa Electronica       29668 210745790.21          7103.47
+    Lima       Hogar       79359 203128170.00          2559.61
+   Piura Electronica       23922 168682115.75          7051.34
+Trujillo Electronica       23883 167840711.42          7027.62

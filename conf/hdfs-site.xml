@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <!-- Un solo nodo: factor de replicacion 1 -->
+  <property>
+    <name>dfs.replication</name>
+    <value>1</value>
+  </property>
+  <!-- Metadatos del NameNode (fsimage + edits) -->
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>file://${env.LAB_HOME}/data/hdfs/namenode</value>
+  </property>
+  <!-- Bloques de datos del DataNode -->
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>file://${env.LAB_HOME}/data/hdfs/datanode</value>
+  </property>
+  <!-- Tamano de bloque 64 MB (por defecto 128 MB) para un entorno de laboratorio -->
+  <property>
+    <name>dfs.blocksize</name>
+    <value>67108864</value>
+  </property>
+  <property>
+    <name>dfs.namenode.http-address</name>
+    <value>localhost:9870</value>
+  </property>
+</configuration>

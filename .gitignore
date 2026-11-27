@@ -1,0 +1,16 @@
+# Entorno virtual de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos internos de HDFS (NameNode/DataNode), PIDs y temporales
+data/
+
+# Logs de los demonios de Hadoop
+logs/
+
+# Dataset grande: se regenera con  python3 scripts/generar_ventas.py 1000000 > datasets/ventas_2025.csv
+datasets/ventas_2025.csv
+
+# Sistema
+.DS_Store

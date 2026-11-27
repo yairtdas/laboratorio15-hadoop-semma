@@ -1,0 +1,5 @@
+$ hdfs dfs -D dfs.blocksize=16777216 -put -f datasets/ventas_2025.csv /user/lab15/ventas/ && hdfs dfs -put -f datasets/texto_bigdata.txt /user/lab15/texto/ && hdfs dfs -ls -h /user/lab15/ventas /user/lab15/texto
+Found 1 items
+-rw-r--r--   1 yairsag supergroup     54.7 M 2026-11-26 22:36 /user/lab15/ventas/ventas_2025.csv
+Found 1 items
+-rw-r--r--   1 yairsag supergroup        487 2026-11-26 22:36 /user/lab15/texto/texto_bigdata.txt

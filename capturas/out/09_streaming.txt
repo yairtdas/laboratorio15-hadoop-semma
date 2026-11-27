@@ -1,0 +1,82 @@
+$ hadoop jar /opt/homebrew/opt/hadoop/libexec/share/hadoop/tools/lib/hadoop-streaming-3.5.0.jar -D mapreduce.job.name=SEMMA_Ventas_2025 -D mapreduce.job.reduces=2 -files scripts/mapper_ventas.py,scripts/reducer_ventas.py -mapper 'python3 mapper_ventas.py' -reducer 'python3 reducer_ventas.py' -input /user/lab15/ventas/ventas_2025.csv -output /user/lab15/salida_ventas
+packageJobJar: [/var/folders/ps/9bpvtf9n2jl1yj0517995sc40000gn/T/hadoop-unjar6587360476800572996/] [] /var/folders/ps/9bpvtf9n2jl1yj0517995sc40000gn/T/streamjob1018200594513958706.jar tmpDir=null
+2026-11-26 22:36:59,183 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-11-26 22:36:59,224 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-11-26 22:36:59,298 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/yairsag/.staging/job_1795750533489_0002
+2026-11-26 22:37:00,318 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-11-26 22:37:00,373 INFO mapreduce.JobSubmitter: number of splits:4
+2026-11-26 22:37:00,442 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1795750533489_0002
+2026-11-26 22:37:00,442 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-26 22:37:00,487 INFO conf.Configuration: resource-types.xml not found
+2026-11-26 22:37:00,487 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-26 22:37:00,490 WARN mapred.YARNRunner: Configuration yarn.app.mapreduce.am.resource.memory-mb=1024Mi is overriding the yarn.app.mapreduce.am.resource.mb=1536 configuration
+2026-11-26 22:37:00,506 INFO impl.YarnClientImpl: Submitted application application_1795750533489_0002
+2026-11-26 22:37:00,515 INFO mapreduce.Job: The url to track the job: http://localhost:8088/proxy/application_1795750533489_0002/
+2026-11-26 22:37:00,515 INFO mapreduce.Job: Running job: job_1795750533489_0002
+2026-11-26 22:37:03,598 INFO mapreduce.Job: Job job_1795750533489_0002 running in uber mode : false
+2026-11-26 22:37:03,602 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-26 22:37:07,683 INFO mapreduce.Job:  map 100% reduce 0%
+2026-11-26 22:37:10,717 INFO mapreduce.Job:  map 100% reduce 50%
+2026-11-26 22:37:11,732 INFO mapreduce.Job:  map 100% reduce 100%
+2026-11-26 22:37:12,757 INFO mapreduce.Job: Job job_1795750533489_0002 completed successfully
+2026-11-26 22:37:12,810 INFO mapreduce.Job: Counters: 52
+	File System Counters
+		FILE: Number of bytes read=26400093
+		FILE: Number of bytes written=54732736
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=57321620
+		HDFS: Number of bytes written=1244
+		HDFS: Number of read operations=22
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=4
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=4
+		Launched reduce tasks=2
+		Data-local map tasks=4
+		Total time spent by all maps in occupied slots (ms)=17078
+		Total time spent by all reduces in occupied slots (ms)=5670
+		Total time spent by all map tasks (ms)=8539
+		Total time spent by all reduce tasks (ms)=2835
+		Total vcore-milliseconds taken by all map tasks=8539
+		Total vcore-milliseconds taken by all reduce tasks=2835
+		Total megabyte-milliseconds taken by all map tasks=8743936
+		Total megabyte-milliseconds taken by all reduce tasks=2903040
+	Map-Reduce Framework
+		Map input records=1000001
+		Map output records=990247
+		Map output bytes=24419587
+		Map output materialized bytes=26400129
+		Input split bytes=428
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=30
+		Reduce shuffle bytes=26400129
+		Reduce input records=990247
+		Reduce output records=30
+		Spilled Records=1980494
+		Shuffled Maps =8
+		Failed Shuffles=0
+		Merged Map outputs=8
+		GC time elapsed (ms)=74
+		CPU time spent (ms)=0
+		Physical memory (bytes) snapshot=0
+		Virtual memory (bytes) snapshot=0
+		Total committed heap usage (bytes)=1103101952
+	SEMMA
+		RegistrosDescartados=9753
+		RegistrosValidos=990247
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=57321192
+	File Output Format Counters 
+		Bytes Written=1244
+2026-11-26 22:37:12,810 INFO streaming.StreamJob: Output directory: /user/lab15/salida_ventas

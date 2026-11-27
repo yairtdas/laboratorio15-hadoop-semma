@@ -1,0 +1,5 @@
+$ benchmark: mismo job SEMMA con dos tamaños de bloque (2 corridas c/u)
+Bloque 64MB | splits:2 | wall=14.1s
+Bloque 16MB | splits:4 | wall=17.7s
+Bloque 64MB | splits:2 | wall=17.7s
+Bloque 16MB | splits:4 | wall=16.0s

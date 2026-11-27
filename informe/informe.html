@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Laboratorio 15 - Apache Hadoop</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --azul:#1f4e79; --azul2:#2e75b6; --gris:#595959; --borde:#c9d3df; --fondo:#f3f6fa; }
+  body { font-family: "Calibri", "Carlito", Arial, sans-serif; font-size: 10.3pt; color:#000; line-height:1.42; margin:0; }
+  h1 { color:#000; font-size:16pt; border-bottom:1px solid #000; padding-bottom:3px; margin:22px 0 10px; page-break-after:avoid; }
+  h2 { color:#000; font-size:13pt; margin:16px 0 6px; page-break-after:avoid; }
+  h3 { color:#000; font-size:11.5pt; font-style:italic; margin:12px 0 4px; page-break-after:avoid; }
+  p { margin:5px 0; text-align:justify; }
+  ul, ol { margin:4px 0 6px 0; padding-left:20px; } li { margin:2px 0; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 10px; font-size:9.8pt; page-break-inside:avoid; }
+  th { background:#e7e6e6; color:#000; text-align:left; padding:5px 6px; border:1px solid #808080; }
+  td { border:1px solid #808080; padding:4px 6px; vertical-align:top; }
+  figure { margin:8px 0 12px; text-align:center; page-break-inside:avoid; }
+  figure img { max-width:100%; border:1px solid #bfbfbf; }
+  figure img.term { border:none; }
+  figcaption { font-size:9pt; color:#404040; margin-top:3px; font-style:italic; }
+  code { font-family: Consolas, Menlo, monospace; font-size:9.5pt; }
+  .nota { border:1px solid #808080; background:#f5f5f5; padding:6px 10px; margin:8px 0; font-size:10.3pt; page-break-inside:avoid; }
+  .ok { }
+  .refs { font-size:8.3pt; line-height:1.3; } .refs li { margin:1px 0; }
+  .salto { page-break-before:always; }
+  .dos { display:flex; gap:10px; } .dos figure { flex:1; }
+  /* Portada */
+  .portada { height:255mm; display:flex; flex-direction:column; justify-content:space-between; page-break-after:always; text-align:center; }
+  .banda { padding:10px 0 14px; border-bottom:1.5px solid #000; }
+  .banda .curso { font-size:22pt; font-weight:700; letter-spacing:.5px; }
+  .banda .inst { font-size:12pt; margin-top:4px; }
+  .titulo-lab { margin-top:40px; }
+  .titulo-lab .n { font-size:26pt; font-weight:700; }
+  .titulo-lab .t { font-size:14pt; margin-top:8px; }
+  .datos { text-align:left; border-top:1.5px solid #000; padding:14px 4px 0; font-size:11.5pt; }
+  .portada2 { page-break-after:always; text-align:center; font-family: Arial, Helvetica, sans-serif; font-weight:700; font-size:13pt; padding-top:22mm; }
+  .portada2 .logo { width:78%; border:none; margin-bottom:22px; }
+  .portada2 p { text-align:center; margin:0 0 15px; line-height:1.35; }
+  .portada2 .lugar { margin-top:42px; }
+  .indice { padding-left:30px; } .indice li { margin:1px 0; }
+  .diag { width:100%; }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<section class="portada2">
+  <img src="logo_tecsup.png" class="logo">
+  <p>DEPARTAMENTO ACADÉMICO DE TECNOLOGÍA DIGITAL</p>
+  <p>Inteligencia de Negocios – 6C24G</p>
+  <p>Título:</p>
+  <p>Laboratorio N° 15: Instalación y configuración de Apache Hadoop<br>(HDFS, YARN y MapReduce) aplicando la metodología SEMMA</p>
+  <p>Integrantes:</p>
+  <p>Yair Araujo</p>
+  <p>Victor Aucarure</p>
+  <p>David Carhuaz</p>
+  <p>Profesor:</p>
+  <p>Jurgen Alvarez Chancasanampa</p>
+  <p class="lugar">Lima – Perú</p>
+  <p>2026 - II</p>
+</section>
+
+<!-- ============ ÍNDICE ============ -->
+<h1>Contenido</h1>
+<ol class="indice">
+  <li>Objetivo y descripción de la actividad</li>
+  <li>Organización del proyecto con SEMMA: recursos materiales y humanos</li>
+  <li>Instalación y configuración de Apache Hadoop</li>
+  <li>Diagnóstico de problemas y optimización de la configuración</li>
+  <li>Arquitectura distribuida de Hadoop: HDFS, YARN y MapReduce</li>
+  <li>Procesamiento de datos masivos con SEMMA sobre Hadoop</li>
+  <li>Aplicabilidad de Hadoop en el procesamiento de datos masivos</li>
+  <li>Reflexión crítica: Big Data, Hadoop y desarrollo sostenible</li>
+  <li>Conclusiones</li>
+  <li>Referencias</li>
+  <li>Anexo: códigos fuente</li>
+</ol>
+
+<h1>1. Objetivo y descripción de la actividad</h1>
+<p><b>Objetivo.</b> Aplicar la metodología <b>SEMMA</b> (<i>Sample, Explore, Modify, Model, Assess</i>) para organizar los recursos materiales y humanos de un proyecto de inteligencia de negocios y apoyar la toma de decisiones.</p>
+<p><b>Descripción.</b> Instalamos y configuramos <b>Apache Hadoop 3.5.0</b>, verificamos sus componentes (HDFS, YARN y MapReduce) y procesamos un dataset de <b>1 000 000 de ventas</b>. Luego analizamos su arquitectura, su aplicabilidad y su impacto en el desarrollo sostenible. Todas las capturas son de la ejecución real en el equipo del laboratorio.</p>
+
+<!-- ============ 2. SEMMA ============ -->
+<h1>2. Organización del proyecto con SEMMA</h1>
+<p>SEMMA, propuesta por SAS Institute, divide un proyecto analítico en cinco fases. Usamos estas fases como <b>estructura de desglose del trabajo (EDT/WBS)</b> del laboratorio. A cada fase le asignamos actividades, recursos materiales (hardware, software y datos), un rol responsable y un entregable verificable.</p>
+<table>
+  <tr><th style="width:11%">Fase</th><th style="width:30%">Actividad en el laboratorio</th><th style="width:25%">Recursos materiales</th><th style="width:14%">Rol responsable</th><th style="width:20%">Entregable / evidencia</th></tr>
+  <tr><td><b>0. Infraestructura</b></td><td>Instalar Hadoop y configurar HDFS, YARN y MapReduce</td><td>Laptop de 16 GB y 4 vCores asignados, Homebrew, OpenJDK 17, Hadoop 3.5.0</td><td>Ingeniero de datos / administrador</td><td>Clúster con 5 demonios activos (Fig. 3.3)</td></tr>
+  <tr><td><b>S – Sample</b></td><td>Generar y cargar en HDFS el dataset de ventas (1 M de registros, 55 MB). Obtener una muestra</td><td>HDFS, script <code>generar_ventas.py</code></td><td>Ingeniero de datos</td><td>Archivo en HDFS con 4 bloques (Fig. 5.1)</td></tr>
+  <tr><td><b>E – Explore</b></td><td>Inspeccionar la estructura, los tamaños y la calidad de los datos. Ejecutar WordCount como prueba de humo</td><td><code>hdfs dfs</code>, <code>fsck</code>, MapReduce examples</td><td>Analista de datos</td><td>Muestra, reporte de bloques y conteo (Fig. 6.1–6.3)</td></tr>
+  <tr><td><b>M – Modify</b></td><td>Limpiar los datos en el mapper: quitar cantidades vacías, precios ≤ 0 y regiones "N/A"</td><td>Hadoop Streaming + Python</td><td>Analista / desarrollador</td><td>Contadores <i>RegistrosValidos</i> y <i>RegistrosDescartados</i></td></tr>
+  <tr><td><b>M – Model</b></td><td>Agregar en el reducer: ventas, monto total y ticket promedio por región y categoría</td><td>YARN (4 maps, 2 reduces)</td><td>Desarrollador BI</td><td>30 grupos de salida en <code>/user/lab15/salida_ventas</code></td></tr>
+  <tr><td><b>A – Assess</b></td><td>Validar el resultado contra un cálculo independiente (pandas) y generar indicadores y gráficos para la toma de decisiones</td><td>Python, pandas, matplotlib</td><td>Analista BI / jefe de proyecto</td><td>Conteos idénticos y diferencia 0.0000 (Fig. 6.6)</td></tr>
+</table>
+<h3>Gestión de recursos humanos (matriz RACI simplificada)</h3>
+<table>
+  <tr><th>Actividad</th><th>Jefe de proyecto</th><th>Ingeniero de datos</th><th>Analista BI</th><th>Desarrollador</th></tr>
+  <tr><td>Instalación y configuración del clúster</td><td>A</td><td>R</td><td>I</td><td>C</td></tr>
+  <tr><td>Carga y muestreo de datos (Sample/Explore)</td><td>I</td><td>R</td><td>C</td><td>I</td></tr>
+  <tr><td>Programación mapper/reducer (Modify/Model)</td><td>I</td><td>C</td><td>C</td><td>R</td></tr>
+  <tr><td>Validación e interpretación (Assess)</td><td>A</td><td>I</td><td>R</td><td>C</td></tr>
+  <tr><td>Informe y reflexión</td><td>R</td><td>C</td><td>C</td><td>C</td></tr>
+</table>
+<p style="font-size:9.5pt;color:#555">R = Responsable · A = Aprueba · C = Consultado · I = Informado.</p>
+<p>También aplicamos técnicas de gestión de proyectos de software. Versionamos la configuración en una carpeta propia (<code>hadoop-lab/conf</code>) en lugar de modificar la instalación del sistema. Automatizamos el arranque y la parada (<code>start-hadoop.sh</code> / <code>stop-hadoop.sh</code>). Definimos criterios de aceptación medibles para cada fase y separamos los datos, los scripts y las evidencias en carpetas distintas.</p>
+
+<!-- ============ 3. INSTALACIÓN ============ -->
+<h1 class="salto">3. Instalación y configuración de Apache Hadoop</h1>
+<h2>3.1 Requisitos y modo de despliegue</h2>
+<p>Elegimos el <b>modo pseudo-distribuido</b>: todos los demonios de Hadoop corren en el mismo equipo como procesos Java independientes y se comunican por red (localhost) igual que en un clúster real. Este modo permite ver la arquitectura completa (NameNode, DataNode, ResourceManager, NodeManager y JobHistoryServer) sin necesitar varias máquinas.</p>
+<p>El entorno de trabajo fue una laptop con macOS 26.6 (arquitectura arm64) y 16 GB de RAM. Usamos Apache Hadoop 3.5.0, la última versión estable, instalada con el gestor de paquetes Homebrew 7.0, que también instala el JDK como dependencia. Como Java, usamos OpenJDK 17.0.21, la versión compatible con Hadoop 3.5; el sistema trae Java 21 por defecto, por lo que fue necesario apuntar Hadoop a la versión 17.</p>
+<h2>3.2 Instalación</h2>
+<p>Instalamos con <code>brew install hadoop</code>, que descarga Hadoop 3.5.0 y OpenJDK 17. Después definimos las variables de entorno en <code>scripts/env.sh</code> para que Hadoop use JDK 17 y nuestro directorio de configuración:</p>
+<figure><img class="term" src="../capturas/term/01_version.png" style="width:62%"><figcaption>Fig. 3.1 – Versiones instaladas: JDK 17 (JAVA_HOME), Hadoop 3.5.0 y directorio de configuración propio.</figcaption></figure>
+
+<h2>3.3 Archivos de configuración</h2>
+<p>Configuramos los cuatro archivos XML de Hadoop. Cada propiedad lleva un comentario que explica su función:</p>
+<div class="dos">
+  <figure><img class="term" src="../capturas/term/code_core-site_xml.png"><figcaption>Fig. 3.2a – core-site.xml: <code>fs.defaultFS</code> apunta al NameNode (puerto 9000).</figcaption></figure>
+  <figure><img class="term" src="../capturas/term/code_hadoop-env_sh.png"><figcaption>Fig. 3.2b – hadoop-env.sh: JAVA_HOME, logs y PIDs.</figcaption></figure>
+</div>
+<figure><img class="term" src="../capturas/term/code_hdfs-site_xml.png" style="width:70%"><figcaption>Fig. 3.2c – hdfs-site.xml: replicación 1 (un solo nodo), directorios del NameNode y DataNode, bloque de 64 MB.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/code_yarn-site_xml.png"><figcaption>Fig. 3.2d – yarn-site.xml: servicio de shuffle, recursos del NodeManager (6 GB / 4 vCores) y umbral de disco.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/code_mapred-site_xml.png" style="width:78%"><figcaption>Fig. 3.2e – mapred-site.xml: MapReduce sobre YARN, classpath, memoria por contenedor y JobHistory.</figcaption></figure>
+
+<h2>3.4 Formateo de HDFS y arranque de los demonios</h2>
+<p>Primero formateamos el NameNode (<code>hdfs namenode -format</code>), que crea el <i>fsimage</i> inicial y el identificador del clúster. Después iniciamos cada demonio con <code>--daemon start</code>:</p>
+<figure><img class="term" src="../capturas/term/code_start-hadoop_sh.png" style="width:58%"><figcaption>Fig. 3.3a – Script de arranque.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/02_jps.png" style="width:52%"><figcaption>Fig. 3.3b – <code>jps</code>: los 5 demonios de Hadoop están activos.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/13_yarn_node.png" style="width:62%"><figcaption>Fig. 3.4 – YARN reconoce un NodeManager en estado RUNNING con 6 GB y 4 vCores.</figcaption></figure>
+
+<h2>3.5 Verificación con las interfaces web</h2>
+<figure><img src="../capturas/web_namenode.png" style="width:88%"><figcaption>Fig. 3.5 – Interfaz del NameNode (http://localhost:9870): estado <i>active</i>, Safemode off, 1 nodo vivo y 0 bloques sub-replicados.</figcaption></figure>
+<figure><img src="../capturas/web_datanodes.png" style="width:88%"><figcaption>Fig. 3.6 – Pestaña Datanodes: DataNode <i>In service</i> con 228 GB de capacidad configurada.</figcaption></figure>
+
+<!-- ============ 4. DIAGNÓSTICO ============ -->
+<h1 class="salto">4. Diagnóstico de problemas y optimización de la configuración</h1>
+<p>Durante la instalación encontramos los siguientes problemas. Para cada uno registramos su causa y la solución aplicada:</p>
+<table>
+  <tr><th style="width:20%">Problema / riesgo</th><th style="width:28%">Diagnóstico</th><th style="width:26%">Solución aplicada</th><th style="width:26%">Justificación</th></tr>
+  <tr><td>Versión de Java del sistema (21)</td><td><code>java -version</code> devuelve Temurin 21, pero Hadoop 3.5 está certificado para JDK 17. Con 21 pueden fallar YARN o las reflexiones internas</td><td><code>JAVA_HOME</code> apunta a OpenJDK 17 en <code>hadoop-env.sh</code> y <code>env.sh</code></td><td>Aísla Hadoop sin cambiar el Java que usan otras aplicaciones del equipo</td></tr>
+  <tr><td>Los scripts <code>start-dfs.sh</code> requieren SSH</td><td>Esos scripts se conectan por SSH a cada nodo listado en <code>workers</code>. En macOS, «Inicio de sesión remoto» está desactivado</td><td>Arrancamos cada demonio con <code>hdfs/yarn/mapred --daemon start</code></td><td>No hace falta abrir el puerto 22 del equipo, lo que reduce la superficie de ataque</td></tr>
+  <tr><td>Disco del equipo al 80 %</td><td>El <i>disk health checker</i> del NodeManager marca el nodo como <b>UNHEALTHY</b> desde el 90 % de uso. En ese estado YARN no asigna contenedores</td><td><code>max-disk-utilization-per-disk-percentage = 98</code></td><td>Evita que el nodo quede inutilizable si crecen los datos durante el laboratorio</td></tr>
+  <tr><td>Memoria del equipo (16 GB)</td><td>Por defecto YARN asume 8 GB y el ApplicationMaster pide 1.5 GB</td><td>NodeManager: 6 GB / 4 vCores. Map, reduce y AM: 1 GB cada uno</td><td>Caben 1 AM + 4 maps + 1 reduce (6 GB) en paralelo y quedan ~10 GB para el sistema y los demonios</td></tr>
+  <tr><td>Verificación de memoria virtual</td><td>En macOS el cálculo de memoria virtual de la JVM es muy alto y YARN puede matar contenedores sanos</td><td><code>yarn.nodemanager.vmem-check-enabled = false</code></td><td>Recomendación habitual en entornos de desarrollo. El límite de memoria física sigue activo</td></tr>
+  <tr><td>Replicación por defecto = 3</td><td>Con un solo DataNode todos los bloques quedarían «sub-replicados»</td><td><code>dfs.replication = 1</code></td><td>La replicación no puede superar el número de DataNodes</td></tr>
+  <tr><td>Datos con "N/A"</td><td>En la fase Assess, pandas leyó "N/A" como nulo y contó 993 212 registros válidos frente a 990 247 de MapReduce</td><td><code>keep_default_na=False</code> en la validación</td><td>Después de la corrección, ambos métodos coinciden exactamente (Fig. 6.6)</td></tr>
+</table>
+
+<h2>4.1 Experimento de optimización: tamaño de bloque y paralelismo</h2>
+<p>En Hadoop, el número de tareas <i>map</i> depende del número de <i>input splits</i>, y este a su vez del tamaño de bloque de HDFS. Cargamos el mismo dataset con bloques de 64 MB y de 16 MB, y ejecutamos el mismo trabajo dos veces con cada configuración:</p>
+<figure><img class="term" src="../capturas/term/11_benchmark.png" style="width:60%"><figcaption>Fig. 4.1 – Tiempos medidos (de reloj, incluido el arranque del job en YARN).</figcaption></figure>
+<table>
+  <tr><th>Configuración</th><th>Splits / maps</th><th>Corrida 1</th><th>Corrida 2</th><th>Promedio</th></tr>
+  <tr><td>Bloque 64 MB</td><td>2</td><td>14.1 s</td><td>17.7 s</td><td>15.9 s</td></tr>
+  <tr><td>Bloque 16 MB</td><td>4</td><td>17.7 s</td><td>16.0 s</td><td>16.9 s</td></tr>
+</table>
+<p><b>Interpretación.</b> Con 55 MB, duplicar las tareas map <b>no redujo el tiempo</b>. La diferencia está dentro de la variación entre corridas. Cada tarea levanta un contenedor JVM y un intérprete Python (~1–2 s). Con tan pocos datos, ese costo fijo pesa tanto como el procesamiento. Por eso conservamos <b>64 MB como tamaño por defecto</b> en <code>hdfs-site.xml</code> y solo usamos 16 MB para mostrar la división en bloques. En producción, con gigabytes o terabytes, se usan bloques de 128–256 MB. El paralelismo útil viene de tener muchos bloques grandes repartidos en muchos nodos, no de bloques pequeños, que además sobrecargan la memoria del NameNode (cada bloque ocupa ~150 bytes de metadatos).</p>
+
+<!-- ============ 5. ARQUITECTURA ============ -->
+<h1 class="salto">5. Arquitectura distribuida de Hadoop</h1>
+<p>Hadoop separa tres responsabilidades: el <b>almacenamiento</b> (HDFS), la <b>gestión de recursos</b> (YARN) y el <b>modelo de procesamiento</b> (MapReduce). Esta separación, presente desde Hadoop 2, permite que otros motores (Spark, Tez, Flink) se ejecuten sobre el mismo YARN y lean los mismos datos de HDFS.</p>
+
+<svg class="diag" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial" font-size="12">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+  <rect x="10" y="6" width="740" height="370" rx="8" fill="#ffffff" stroke="#808080"/>
+  <!-- Cliente -->
+  <rect x="25" y="150" width="105" height="60" rx="6" fill="#e7e6e6" stroke="#404040"/>
+  <text x="77" y="175" text-anchor="middle" font-weight="bold">Cliente</text>
+  <text x="77" y="192" text-anchor="middle" font-size="10.5">hdfs dfs / hadoop jar</text>
+  <!-- Maestro -->
+  <rect x="170" y="30" width="250" height="125" rx="6" fill="#f2f2f2" stroke="#404040"/>
+  <text x="295" y="48" text-anchor="middle" font-weight="bold" fill="#000000">NODO MAESTRO</text>
+  <rect x="185" y="58" width="105" height="85" rx="5" fill="#fff" stroke="#404040"/>
+  <text x="237" y="78" text-anchor="middle" font-weight="bold">NameNode</text>
+  <text x="237" y="95" text-anchor="middle" font-size="10">metadatos:</text>
+  <text x="237" y="108" text-anchor="middle" font-size="10">árbol de archivos</text>
+  <text x="237" y="121" text-anchor="middle" font-size="10">bloque → DataNode</text>
+  <text x="237" y="136" text-anchor="middle" font-size="9.5" fill="#555">:9000 / :9870</text>
+  <rect x="300" y="58" width="110" height="85" rx="5" fill="#fff" stroke="#404040"/>
+  <text x="355" y="78" text-anchor="middle" font-weight="bold">ResourceManager</text>
+  <text x="355" y="95" text-anchor="middle" font-size="10">Scheduler</text>
+  <text x="355" y="108" text-anchor="middle" font-size="10">(Capacity)</text>
+  <text x="355" y="121" text-anchor="middle" font-size="10">ApplicationsManager</text>
+  <text x="355" y="136" text-anchor="middle" font-size="9.5" fill="#555">:8032 / :8088</text>
+  <!-- Workers -->
+  <g>
+    <rect x="470" y="30" width="265" height="150" rx="6" fill="#f2f2f2" stroke="#404040"/>
+    <text x="602" y="48" text-anchor="middle" font-weight="bold" fill="#000000">NODO TRABAJADOR</text>
+    <rect x="483" y="58" width="105" height="110" rx="5" fill="#fff" stroke="#404040"/>
+    <text x="535" y="78" text-anchor="middle" font-weight="bold">DataNode</text>
+    <rect x="495" y="88" width="35" height="18" fill="#d9d9d9" stroke="#404040"/><text x="512" y="101" text-anchor="middle" font-size="9">blk 1</text>
+    <rect x="538" y="88" width="35" height="18" fill="#d9d9d9" stroke="#404040"/><text x="555" y="101" text-anchor="middle" font-size="9">blk 2</text>
+    <rect x="495" y="112" width="35" height="18" fill="#d9d9d9" stroke="#404040"/><text x="512" y="125" text-anchor="middle" font-size="9">blk 3</text>
+    <rect x="538" y="112" width="35" height="18" fill="#d9d9d9" stroke="#404040"/><text x="555" y="125" text-anchor="middle" font-size="9">blk 4</text>
+    <text x="535" y="155" text-anchor="middle" font-size="9.5" fill="#555">:9866</text>
+    <rect x="598" y="58" width="125" height="110" rx="5" fill="#fff" stroke="#404040"/>
+    <text x="660" y="78" text-anchor="middle" font-weight="bold">NodeManager</text>
+    <rect x="608" y="88" width="105" height="20" fill="#e7e6e6" stroke="#404040"/><text x="660" y="102" text-anchor="middle" font-size="9.5">AppMaster (MR)</text>
+    <rect x="608" y="112" width="50" height="20" fill="#f2f2f2" stroke="#404040"/><text x="633" y="126" text-anchor="middle" font-size="9.5">Map</text>
+    <rect x="663" y="112" width="50" height="20" fill="#f2f2f2" stroke="#404040"/><text x="688" y="126" text-anchor="middle" font-size="9.5">Reduce</text>
+    <text x="660" y="155" text-anchor="middle" font-size="9.5" fill="#555">contenedores · :8042</text>
+  </g>
+  <!-- flechas -->
+  <line x1="130" y1="165" x2="200" y2="145" stroke="#444" marker-end="url(#a)"/>
+  <text x="122" y="140" font-size="9.5">① metadatos</text>
+  <line x1="130" y1="182" x2="330" y2="145" stroke="#444" marker-end="url(#a)"/>
+  <text x="196" y="178" font-size="9.5">③ envía job</text>
+  <line x1="130" y1="200" x2="520" y2="182" stroke="#444" marker-end="url(#a)" stroke-dasharray="4 3"/>
+  <text x="170" y="216" font-size="9.5">② lee/escribe bloques directamente</text>
+  <path d="M410,130 H445 V200 H660 V170" fill="none" stroke="#404040" marker-end="url(#a)"/>
+  <text x="470" y="215" font-size="9.5" fill="#000000">④ RM asigna contenedores (AM, map, reduce)</text>
+  <path d="M535,58 V22 H260 V56" fill="none" stroke="#404040" marker-end="url(#a)" stroke-dasharray="3 3"/>
+  <text x="300" y="19" font-size="9.5" fill="#000000">⑤ heartbeat + block report (DataNode → NameNode)</text>
+  <line x1="588" y1="120" x2="608" y2="122" stroke="#404040" marker-end="url(#a)"/>
+  <!-- flujo MapReduce -->
+  <text x="25" y="273" font-weight="bold" fill="#000000">Flujo de un trabajo MapReduce (job SEMMA_Ventas_2025)</text>
+  <g font-size="10.5">
+    <rect x="25" y="286" width="105" height="70" rx="5" fill="#d9d9d9" stroke="#404040"/><text x="77" y="310" text-anchor="middle" font-weight="bold">HDFS input</text><text x="77" y="326" text-anchor="middle">4 bloques</text><text x="77" y="341" text-anchor="middle">= 4 splits</text>
+    <rect x="160" y="286" width="120" height="70" rx="5" fill="#f2f2f2" stroke="#404040"/><text x="220" y="310" text-anchor="middle" font-weight="bold">MAP ×4</text><text x="220" y="326" text-anchor="middle">limpia y emite</text><text x="220" y="341" text-anchor="middle">(región|cat, monto)</text>
+    <rect x="310" y="286" width="135" height="70" rx="5" fill="#e7e6e6" stroke="#404040"/><text x="377" y="310" text-anchor="middle" font-weight="bold">SHUFFLE &amp; SORT</text><text x="377" y="326" text-anchor="middle">particiona por clave</text><text x="377" y="341" text-anchor="middle">y ordena</text>
+    <rect x="475" y="286" width="120" height="70" rx="5" fill="#f2f2f2" stroke="#404040"/><text x="535" y="310" text-anchor="middle" font-weight="bold">REDUCE ×2</text><text x="535" y="326" text-anchor="middle">suma, cuenta,</text><text x="535" y="341" text-anchor="middle">promedia</text>
+    <rect x="625" y="286" width="110" height="70" rx="5" fill="#d9d9d9" stroke="#404040"/><text x="680" y="310" text-anchor="middle" font-weight="bold">HDFS output</text><text x="680" y="326" text-anchor="middle">part-00000</text><text x="680" y="341" text-anchor="middle">part-00001</text>
+    <line x1="130" y1="321" x2="158" y2="321" stroke="#444" marker-end="url(#a)"/>
+    <line x1="280" y1="321" x2="308" y2="321" stroke="#444" marker-end="url(#a)"/>
+    <line x1="445" y1="321" x2="473" y2="321" stroke="#444" marker-end="url(#a)"/>
+    <line x1="595" y1="321" x2="623" y2="321" stroke="#444" marker-end="url(#a)"/>
+  </g>
+</svg>
+<p style="text-align:center;font-size:9pt;color:#595959;font-style:italic">Fig. 5.0 – Arquitectura de Hadoop desplegada en el laboratorio y flujo del trabajo MapReduce.</p>
+
+<h2>5.1 HDFS – almacenamiento distribuido</h2>
+<p><b>NameNode</b> (maestro): guarda solo los <b>metadatos</b>, es decir, el árbol de directorios, los permisos y la ubicación de cada bloque. Los mantiene en memoria y los persiste en <i>fsimage</i> + <i>edits</i>.</p>
+<p><b>DataNode</b> (trabajador): guarda los <b>bloques</b> como archivos locales. Cada 3 s envía un <i>heartbeat</i> al NameNode y periódicamente un <i>block report</i>.</p>
+<p><b>Bloques y replicación:</b> cada archivo se divide en bloques de tamaño fijo y cada bloque se replica (3 copias por defecto) en nodos y racks distintos. Si cae un DataNode, el NameNode vuelve a replicar sus bloques desde las copias restantes.</p>
+<p>El cliente pide al NameNode <i>dónde</i> están los bloques y luego lee o escribe <b>directamente</b> en los DataNodes. Así el NameNode no se convierte en cuello de botella para los datos.</p>
+<figure><img class="term" src="../capturas/term/03_mkdir.png" style="width:62%"><figcaption>Fig. 5.1a – Creación de directorios en HDFS.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/04_put.png" style="width:80%"><figcaption>Fig. 5.1b – Carga del dataset de ventas (54.7 MB) con bloque de 16 MB y del texto para WordCount.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/05_fsck.png"><figcaption>Fig. 5.2 – <code>hdfs fsck</code>: el archivo de 57 308 904 bytes quedó dividido en <b>4 bloques</b> (3 × 16 MB + 6.9 MB), cada uno con su ID, réplica y DataNode. Estado HEALTHY.</figcaption></figure>
+<figure><img src="../capturas/web_explorer.png" style="width:85%"><figcaption>Fig. 5.3 – Explorador web de HDFS con los directorios del laboratorio.</figcaption></figure>
+
+<h2>5.2 YARN – gestión de recursos</h2>
+<p><b>ResourceManager</b>: árbitro global de recursos. Su <i>Scheduler</i> (aquí el CapacityScheduler) reparte memoria y vCores entre aplicaciones y colas. El <i>ApplicationsManager</i> acepta trabajos y lanza su ApplicationMaster.</p>
+<p><b>NodeManager</b>: agente de cada nodo. Lanza y vigila <b>contenedores</b> (unidades de memoria + CPU) e informa su estado al ResourceManager.</p>
+<p><b>ApplicationMaster</b>: hay uno por trabajo y corre dentro de un contenedor. Negocia recursos con el ResourceManager, coordina las tareas y reintenta las que fallan.</p>
+<figure><img src="../capturas/web_yarn.png"><figcaption>Fig. 5.4 – ResourceManager (http://localhost:8088): 6 aplicaciones FINISHED / SUCCEEDED, 1 nodo activo, recursos totales de 6 GB y 4 vCores.</figcaption></figure>
+
+<h2>5.3 MapReduce – modelo de procesamiento</h2>
+<p>MapReduce expresa un cálculo en dos funciones. <b>map</b>(k1, v1) → lista(k2, v2) se ejecuta en paralelo sobre cada split, de preferencia <b>en el mismo nodo donde está el bloque</b> (localidad de datos). <b>reduce</b>(k2, lista(v2)) → lista(k3, v3) agrega todos los valores de una misma clave. Entre ambas, el framework realiza el <b>shuffle &amp; sort</b>: particiona las salidas de los map por clave, las transfiere por red a los reducers y las ordena.</p>
+
+<h2>5.4 Comparación e interacción de los componentes</h2>
+<table>
+  <tr><th style="width:14%">Aspecto</th><th>HDFS</th><th>YARN</th><th>MapReduce</th></tr>
+  <tr><td><b>Responsabilidad</b></td><td>Almacenar datos de forma distribuida y tolerante a fallos</td><td>Asignar CPU y memoria del clúster y planificar aplicaciones</td><td>Modelo de programación por lotes para procesar los datos</td></tr>
+  <tr><td><b>Maestro / trabajador</b></td><td>NameNode / DataNode</td><td>ResourceManager / NodeManager</td><td>ApplicationMaster / tareas Map y Reduce</td></tr>
+  <tr><td><b>Unidad</b></td><td>Bloque (64–256 MB)</td><td>Contenedor (MB + vCores)</td><td>Split → tarea</td></tr>
+  <tr><td><b>Tolerancia a fallos</b></td><td>Replicación de bloques</td><td>Reinicio del AM y de los contenedores</td><td>Reejecución de tareas fallidas</td></tr>
+  <tr><td><b>Desafío que resuelve</b></td><td>Datos que no caben en un disco</td><td>Compartir un clúster entre muchos trabajos y usuarios</td><td>Paralelizar el cálculo sin programar hilos ni red</td></tr>
+</table>
+<p><b>Interacción observada en el laboratorio (job SEMMA_Ventas_2025).</b> (1) El cliente subió los scripts a HDFS y envió el job al <b>ResourceManager</b> (<i>Submitted application …_0002</i>). (2) El RM pidió a un <b>NodeManager</b> lanzar el <b>ApplicationMaster</b>. (3) El AM consultó al <b>NameNode</b> la ubicación de los 4 bloques y calculó <b>4 splits</b>. (4) El AM pidió 6 contenedores (4 map + 2 reduce). Los contadores muestran <b>Data-local map tasks = 4</b>: cada map leyó su bloque desde el DataNode local, sin pasar datos por la red. (5) El shuffle repartió las 30 claves entre los 2 reducers, que escribieron <i>part-00000</i> y <i>part-00001</i> en HDFS.</p>
+
+<!-- ============ 6. SEMMA ============ -->
+<h1 class="salto">6. Procesamiento de datos masivos con SEMMA sobre Hadoop</h1>
+<p><b>Caso de negocio:</b> una cadena de retail con presencia en 6 regiones del Perú quiere saber qué combinaciones de <b>región × categoría</b> generan más ingresos y cuál es su ticket promedio, para asignar inventario y presupuesto de marketing en 2026. El dataset tiene <b>1 000 000 de transacciones</b> de 2025, con ~1 % de registros erróneos introducidos a propósito.</p>
+
+<h2>6.1 Sample y Explore</h2>
+<figure><img class="term" src="../capturas/term/06_sample.png" style="width:66%"><figcaption>Fig. 6.1 – Muestra del dataset leída desde HDFS y espacio ocupado por directorio.</figcaption></figure>
+<p>Como prueba de humo del clúster (Explore), ejecutamos el ejemplo <b>WordCount</b> incluido en Hadoop sobre un texto de referencia:</p>
+<figure><img class="term" src="../capturas/term/07_wordcount.png"><figcaption>Fig. 6.2 – WordCount enviado a YARN: aplicación _0001, 1 map, 1 reduce, finalizado con éxito.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/08_wordcount_res.png" style="width:72%"><figcaption>Fig. 6.3 – Resultado de WordCount (archivo _SUCCESS y palabras más frecuentes).</figcaption></figure>
+
+<h2>6.2 Modify y Model – Hadoop Streaming con Python</h2>
+<p>Hadoop Streaming permite escribir el mapper y el reducer en cualquier lenguaje que lea <i>stdin</i> y escriba <i>stdout</i>. El <b>mapper</b> se encarga de la fase Modify: valida cada registro y lleva la cuenta de los válidos y los descartados con <b>contadores de Hadoop</b>. El <b>reducer</b> se encarga de la fase Model: agrega por clave.</p>
+<div class="dos">
+  <figure><img class="term" src="../capturas/term/code_mapper_ventas_py.png"><figcaption>Fig. 6.4a – mapper_ventas.py</figcaption></figure>
+  <figure><img class="term" src="../capturas/term/code_reducer_ventas_py.png"><figcaption>Fig. 6.4b – reducer_ventas.py</figcaption></figure>
+</div>
+<figure><img class="term" src="../capturas/term/09_streaming.png" style="width:88%"><figcaption>Fig. 6.5a – Ejecución del job: 4 splits, 4 maps <i>data-local</i>, 2 reduces. 1 000 001 líneas leídas (incluye la cabecera), <b>990 247 válidas</b> y <b>9 753 descartadas</b>.</figcaption></figure>
+<figure><img class="term" src="../capturas/term/09b_resultado.png" style="width:62%"><figcaption>Fig. 6.5b – Salida en HDFS: región, categoría, nº de ventas, monto total y ticket promedio.</figcaption></figure>
+<figure><img src="../capturas/web_history.png" style="width:85%"><figcaption>Fig. 6.5c – JobHistory Server (http://localhost:19888): job SUCCEEDED en 7 s, 4 maps y 2 reduces sin fallos.</figcaption></figure>
+
+<h2>6.3 Assess – validación y resultados</h2>
+<p>Para comprobar que el resultado distribuido es correcto, el script <code>assess_semma.py</code> recalcula los mismos indicadores con pandas desde el CSV original y los compara grupo por grupo:</p>
+<figure><img class="term" src="../capturas/term/10_assess.png" style="width:72%"><figcaption>Fig. 6.6 – Validación: 30 grupos en ambos métodos, conteos idénticos y diferencia máxima de monto 0.0000.</figcaption></figure>
+<div class="dos">
+  <figure><img src="../capturas/graf_region.png"><figcaption>Fig. 6.7 – Ventas por región.</figcaption></figure>
+  <figure><img src="../capturas/graf_categoria.png"><figcaption>Fig. 6.8 – Composición por categoría.</figcaption></figure>
+</div>
+<h3>Hallazgos para la toma de decisiones</h3>
+<p><b>Lima</b> concentra el <b>40.1 %</b> de los ingresos (S/ 999.3 M). Arequipa le sigue con 15.0 %. Piura y Trujillo están empatadas en ~12 %.</p>
+<p><b>Electrónica</b> es la categoría dominante en todas las regiones, con un ticket promedio de ~S/ 7 050–7 100 (Lima: S/ 563 M). Conviene priorizar su stock y financiamiento.</p>
+<p><b>Alimentos</b> tiene alto volumen pero ticket bajo (~S/ 345). Es candidata a estrategias de venta cruzada, no a inversión en margen.</p>
+<p>El <b>0.98 %</b> de los registros llegó con errores (cantidad vacía, precio negativo, región desconocida). Recomendamos agregar validaciones en el punto de venta.</p>
+
+<!-- ============ 7. APLICABILIDAD ============ -->
+<h1 class="salto">7. Aplicabilidad de Hadoop en el procesamiento de datos masivos</h1>
+<p>Hadoop responde a las «V» del Big Data: <b>volumen</b> (escala horizontal con hardware común), <b>variedad</b> (guarda datos de cualquier formato sin esquema previo) y <b>veracidad</b> (tolerancia a fallos por replicación). Además lleva el cómputo hacia los datos y así reduce el tráfico de red.</p>
+<h2>7.1 Ejemplos de uso</h2>
+<p><b>Retail / BI:</b> consolidar tickets de venta en un <i>data lake</i> y calcular KPIs por región y producto, como en este laboratorio.</p>
+<p><b>Banca:</b> detectar fraude y calcular riesgo crediticio a partir de años de transacciones.</p>
+<p><b>Telecomunicaciones:</b> analizar registros de llamadas para planificar la red y predecir la fuga de clientes.</p>
+<p><b>Ciencia y salud:</b> procesar datos genómicos, climáticos y epidemiológicos de gran volumen.</p>
+<h2>7.2 Hadoop frente a otras alternativas</h2>
+<table>
+  <tr><th>Criterio</th><th>Hadoop MapReduce</th><th>Apache Spark</th><th>Data warehouse cloud (BigQuery, Snowflake)</th><th>BD relacional</th></tr>
+  <tr><td>Tipo de proceso</td><td>Lotes, en disco</td><td>Lotes + streaming, en memoria</td><td>SQL analítico gestionado</td><td>OLTP / SQL</td></tr>
+  <tr><td>Latencia</td><td>Alta (minutos)</td><td>Baja (hasta 10–100× más rápido en algoritmos iterativos)</td><td>Baja</td><td>Muy baja en volúmenes pequeños</td></tr>
+  <tr><td>Escala</td><td>Petabytes, hardware común</td><td>Petabytes (necesita más RAM)</td><td>Petabytes, pago por uso</td><td>Limitada (escala vertical)</td></tr>
+  <tr><td>Costo</td><td>Bajo en hardware; alto en administración</td><td>Medio</td><td>Sin infraestructura propia, costo variable</td><td>Licencias / servidor</td></tr>
+  <tr><td>Cuándo elegirlo</td><td>ETL masivo y archivado barato, cuando los datos deben quedarse en sitio (soberanía)</td><td>ML, procesos iterativos, tiempo casi real</td><td>Equipos BI centrados en SQL, sin personal de operación</td><td>Transacciones y datos operativos</td></tr>
+</table>
+<p><b>Justificación para nuestro caso.</b> Recomendamos una arquitectura híbrida: HDFS como <i>data lake</i> barato para el historial, MapReduce o Spark para la limpieza nocturna, y un data warehouse o Power BI para el análisis interactivo. Para volúmenes pequeños, una base relacional es más simple; nuestro benchmark lo confirma, pues con 55 MB el costo de coordinación de Hadoop supera su paralelismo.</p>
+
+<!-- ============ 8. REFLEXIÓN ============ -->
+<h1 class="salto">8. Reflexión crítica: Big Data, Hadoop y desarrollo sostenible</h1>
+<p>El Big Data puede acelerar los <b>Objetivos de Desarrollo Sostenible (ODS)</b>, pero también tiene costos ambientales y sociales que la inteligencia de negocios no debe ignorar.</p>
+<h2>8.1 Beneficios</h2>
+<p><b>Eficiencia energética (ODS 7 y 13):</b> las redes eléctricas inteligentes analizan millones de lecturas para equilibrar la demanda e integrar energías renovables.</p>
+<p><b>Gestión de recursos (ODS 2 y 12):</b> en retail, un buen pronóstico de demanda por región, como el de nuestro caso, reduce el sobre-stock y la merma de alimentos.</p>
+<p><b>Salud pública (ODS 3):</b> el análisis de datos epidemiológicos permite detectar brotes a tiempo.</p>
+<p><b>Acceso:</b> al ser código abierto y funcionar con hardware común, Hadoop está al alcance de universidades y pymes.</p>
+<h2>8.2 Desafíos éticos, sociales y ambientales</h2>
+<p><b>Huella energética:</b> los centros de datos consumen alrededor del 1.5 % de la electricidad mundial (AIE, 2025), y la replicación ×3 de HDFS triplica el almacenamiento.</p>
+<p><b>Privacidad:</b> concentrar datos personales aumenta el riesgo de filtraciones; en el Perú se aplica la Ley N.º 29733.</p>
+<p><b>Sesgos y brecha digital:</b> los modelos pueden discriminar a ciertos grupos, y las organizaciones sin recursos quedan rezagadas.</p>
+<h2>8.3 Propuestas de mejora</h2>
+<p><b>Erasure coding:</b> la política RS-6-3 de Hadoop 3 reduce el almacenamiento extra de 200 % a 50 % manteniendo la tolerancia a fallos.</p>
+<p><b>Dimensionar antes de escalar:</b> como mostró nuestro benchmark, más tareas no siempre significan más rendimiento; conviene medir y apagar recursos ociosos.</p>
+<p><b>Proteger los datos:</b> anonimizar identificadores, cifrar HDFS y conservar solo lo necesario.</p>
+<p><b>Calidad en la fuente:</b> validar los datos al registrarlos evita reprocesos y, con ello, consumo de energía.</p>
+
+<!-- ============ 9. CONCLUSIONES ============ -->
+<h1>9. Conclusiones</h1>
+<p>Instalamos Hadoop 3.5.0 en modo pseudo-distribuido con sus cinco demonios activos y resolvimos problemas reales de Java, SSH, disco y memoria.</p>
+<p>Comprobamos la arquitectura distribuida: HDFS dividió los datos en 4 bloques, YARN asignó los contenedores y MapReduce procesó 1 M de registros con localidad de datos total.</p>
+<p>SEMMA organizó el proyecto de principio a fin, y los resultados coincidieron al 100 % con un cálculo independiente.</p>
+<p>Hadoop es adecuado para grandes volúmenes en lote; para datos pequeños o análisis interactivo conviene complementarlo con Spark o un data warehouse.</p>
+<p>El Big Data impulsa el desarrollo sostenible si se gestionan su huella ambiental y sus riesgos éticos.</p>
+
+<h1>10. Referencias</h1>
+<ul class="refs">
+  <li>Apache Software Foundation. (2026). <i>Apache Hadoop 3.5.0 Documentation</i>. https://hadoop.apache.org/docs/stable/</li>
+  <li>Dean, J., &amp; Ghemawat, S. (2008). MapReduce: Simplified data processing on large clusters. <i>Communications of the ACM, 51</i>(1), 107–113.</li>
+  <li>White, T. (2015). <i>Hadoop: The Definitive Guide</i> (4.ª ed.). O'Reilly.</li>
+  <li>SAS Institute. <i>SEMMA – Data Mining Methodology</i>.</li>
+  <li>International Energy Agency. (2025). <i>Energy and AI</i>. IEA.</li>
+</ul>
+
+<!-- ============ ANEXO ============ -->
+<h1 class="salto">11. Anexo: códigos fuente</h1>
+<figure><img class="term" src="../capturas/term/code_generar_ventas_py.png" style="width:88%"><figcaption>A.1 – generar_ventas.py (fase Sample: generación del dataset).</figcaption></figure>
+<figure><img class="term" src="../capturas/term/code_assess_semma_py.png" style="width:92%"><figcaption>A.2 – assess_semma.py (fase Assess: validación y gráficos).</figcaption></figure>
+<figure><img class="term" src="../capturas/term/12_yarn_apps.png"><figcaption>A.3 – Historial de aplicaciones ejecutadas en YARN.</figcaption></figure>
+<p style="font-size:9.8pt">Estructura de los archivos entregados: <code>conf/</code> (configuración de Hadoop), <code>scripts/</code> (env, start/stop, generador, mapper, reducer y assess), <code>datasets/</code> (texto de prueba; el CSV de ventas se regenera con <code>python3 scripts/generar_ventas.py 1000000</code>) y <code>capturas/</code> (evidencias).</p>
+
+</body>
+</html>

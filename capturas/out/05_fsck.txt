@@ -1,0 +1,22 @@
+$ hdfs fsck /user/lab15/ventas/ventas_2025.csv -files -blocks -locations | grep -E 'ventas_2025|blk_|Total|Status|replication'
+Connecting to namenode via http://localhost:9870/fsck?ugi=yairsag&files=1&blocks=1&locations=1&path=%2Fuser%2Flab15%2Fventas%2Fventas_2025.csv
+FSCK started by yairsag (auth:SIMPLE) from /127.0.0.1 for path /user/lab15/ventas/ventas_2025.csv at Thu Nov 26 22:36:28 PET 2026
+/user/lab15/ventas/ventas_2025.csv 57308904 bytes, replicated: replication=1, 4 block(s):  OK
+0. BP-555260080-127.0.0.1-1795750527161:blk_1073741825_1001 len=16777216 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7db2d002-eff6-4ddc-add3-6d340e8c0886,DISK]]
+1. BP-555260080-127.0.0.1-1795750527161:blk_1073741826_1002 len=16777216 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7db2d002-eff6-4ddc-add3-6d340e8c0886,DISK]]
+2. BP-555260080-127.0.0.1-1795750527161:blk_1073741827_1003 len=16777216 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7db2d002-eff6-4ddc-add3-6d340e8c0886,DISK]]
+3. BP-555260080-127.0.0.1-1795750527161:blk_1073741828_1004 len=6977256 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7db2d002-eff6-4ddc-add3-6d340e8c0886,DISK]]
+Status: HEALTHY
+ Total dirs:			0
+ Total symlinks:		0
+ Total size:	57308904 B
+ Total files:	1
+ Total blocks (validated):	4 (avg. block size 14327226 B)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Blocks queued for replication:	0
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Blocks queued for replication:	0
+The filesystem under path '/user/lab15/ventas/ventas_2025.csv' is HEALTHY

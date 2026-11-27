@@ -1,0 +1,17 @@
+$ hdfs dfs -cat /user/lab15/salida_ventas/part-* | head -12
+Found 3 items
+-rw-r--r--   1 yairsag supergroup          0 2026-11-26 22:37 /user/lab15/salida_ventas/_SUCCESS
+-rw-r--r--   1 yairsag supergroup        654 2026-11-26 22:37 /user/lab15/salida_ventas/part-00000
+-rw-r--r--   1 yairsag supergroup        590 2026-11-26 22:37 /user/lab15/salida_ventas/part-00001
+Arequipa	Electronica	29668	210745790.21	7103.47
+Arequipa	Hogar	29206	75664815.05	2590.73
+Chiclayo	Electronica	22080	156069820.22	7068.38
+Chiclayo	Hogar	21754	55971114.88	2572.91
+Cusco	Alimentos	19960	6865239.19	343.95
+Cusco	Deportes	20039	34216917.30	1707.52
+Cusco	Ropa	19850	17608052.69	887.06
+Lima	Alimentos	79188	27279131.80	344.49
+Lima	Deportes	79340	136523882.18	1720.74
+Lima	Ropa	78785	69130660.30	877.46
+Piura	Alimentos	23827	8242970.37	345.95
+Piura	Deportes	23809	40802946.21	1713.76

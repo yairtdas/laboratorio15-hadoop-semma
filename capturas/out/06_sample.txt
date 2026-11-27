@@ -1,0 +1,9 @@
+$ hdfs dfs -cat /user/lab15/ventas/ventas_2025.csv 2>/dev/null | head -6; hdfs dfs -du -h /user/lab15
+id_venta,fecha,region,categoria,canal,cantidad,precio_unit,id_cliente
+1,2025-01-06,Arequipa,Ropa,Tienda,4,24.73,C44653
+2,2025-05-03,Lima,Alimentos,Tienda,6,37.27,C17257
+3,2025-07-01,Piura,Ropa,Tienda,9,137.73,C37825
+4,2025-09-08,Lima,Hogar,Online,6,412.19,C20655
+5,2025-07-27,Piura,Hogar,Online,2,456.52,C01229
+487     487     /user/lab15/texto
+54.7 M  54.7 M  /user/lab15/ventas

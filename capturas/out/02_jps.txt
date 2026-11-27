@@ -1,0 +1,7 @@
+$ jps
+7152 NameNode
+7392 JobHistoryServer
+7553 Jps
+7267 ResourceManager
+7210 DataNode
+7324 NodeManager

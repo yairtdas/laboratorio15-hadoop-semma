@@ -1,0 +1,10 @@
+$ yarn node -list -showDetails | head
+Total Nodes:1
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+ localhost:49878	        RUNNING	   localhost:8042	                           0
+Detailed Node Information :
+	Configured Resources : <memory:6144, vCores:4>
+	Allocated Resources : <memory:0, vCores:0>
+	Resource Utilization by Node : PMem:0 MB, VMem:0 MB, VCores:0.0
+	Resource Utilization by Containers : PMem:0 MB, VMem:0 MB, VCores:0.0
+	Node-Labels : 

@@ -1,0 +1,9 @@
+$ yarn application -list -appStates FINISHED
+Total number of applications (application-types: [], states: [FINISHED] and tags: []):6
+                Application-Id	    Application-Name	    Application-Type	      User	     Queue	             State	       Final-State	       Progress	                       Tracking-URL
+application_1795750533489_0006	   Bench_bloque_16MB	           MAPREDUCE	   yairsag	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1795750
+application_1795750533489_0005	   Bench_bloque_64MB	           MAPREDUCE	   yairsag	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1795750
+application_1795750533489_0004	   Bench_bloque_16MB	           MAPREDUCE	   yairsag	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1795750
+application_1795750533489_0003	   Bench_bloque_64MB	           MAPREDUCE	   yairsag	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1795750
+application_1795750533489_0002	   SEMMA_Ventas_2025	           MAPREDUCE	   yairsag	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1795750
+application_1795750533489_0001	          word count	           MAPREDUCE	   yairsag	root.default	          FINISHED	         SUCCEEDED	           100%	http://localhost:19888/jobhistory/job/job_1795750

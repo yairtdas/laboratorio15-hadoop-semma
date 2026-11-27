@@ -1,0 +1,4 @@
+$ hdfs dfs -mkdir -p /user/lab15/ventas /user/lab15/texto && hdfs dfs -ls /user/lab15
+Found 2 items
+drwxr-xr-x   - yairsag supergroup          0 2026-11-26 22:36 /user/lab15/texto
+drwxr-xr-x   - yairsag supergroup          0 2026-11-26 22:36 /user/lab15/ventas

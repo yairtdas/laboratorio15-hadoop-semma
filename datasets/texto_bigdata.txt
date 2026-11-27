@@ -1,0 +1,6 @@
+Hadoop es un framework de software libre para el procesamiento distribuido de grandes volumenes de datos
+HDFS almacena los datos en bloques replicados entre los nodos del cluster
+YARN gestiona los recursos del cluster y planifica las aplicaciones
+MapReduce procesa los datos en paralelo mediante las fases map y reduce
+la inteligencia de negocios utiliza los datos para la toma de decisiones
+el big data impulsa la transformacion digital y el desarrollo sostenible de las organizaciones
